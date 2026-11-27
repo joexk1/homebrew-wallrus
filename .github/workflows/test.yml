@@ -16,6 +16,7 @@ jobs:
       - name: Clone the tap
         run: |
           git clone --quiet "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/wallrus-tap"
+          git -C "$RUNNER_TEMP/wallrus-tap" fetch --quiet origin "$GITHUB_SHA"
           git -C "$RUNNER_TEMP/wallrus-tap" checkout --quiet "$GITHUB_SHA"
       - name: Install and test Wallrus
         run: |
