@@ -1,0 +1,29 @@
+name: Test Homebrew tap
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tap:
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Clone the tap
+        run: |
+          git clone --quiet "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/wallrus-tap"
+          git -C "$RUNNER_TEMP/wallrus-tap" checkout --quiet "$GITHUB_SHA"
+      - name: Install and test Wallrus
+        run: |
+          test "$(uname -m)" = arm64
+          brew tap joexk1/wallrus "$RUNNER_TEMP/wallrus-tap"
+          if brew help trust >/dev/null 2>&1; then
+            brew trust --formula joexk1/wallrus/wallrus
+          fi
+          brew install joexk1/wallrus/wallrus
+          wallrus --version
+          brew test joexk1/wallrus/wallrus
