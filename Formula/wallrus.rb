@@ -12,7 +12,7 @@ class Wallrus < Formula
     # Wallrus looks three levels above its resolved binary for bundled scenes.
     (libexec/"runtime/bin").install "wallrus"
     libexec.install "library"
-    bin.install_symlink libexec/"runtime/bin/wallrus"
+    bin.write_exec_script opt_libexec/"runtime/bin/wallrus"
     prefix.install "LICENSE"
   end
 
