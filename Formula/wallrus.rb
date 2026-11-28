@@ -1,8 +1,8 @@
 class Wallrus < Formula
   desc "Interactive Three.js desktop wallpapers with cursor parallax"
   homepage "https://wallrus.pages.dev/"
-  url "https://github.com/joexk1/wallrus/releases/download/v0.1.0/wallrus-v0.1.0-aarch64-apple-darwin.tar.gz"
-  sha256 "b5ced702fb76a81796c2e24a550c3a8cce445466b0a2848ade63596e2cdc1a66"
+  url "https://github.com/joexk1/wallrus/releases/download/v0.2.0/wallrus-v0.2.0-aarch64-apple-darwin.tar.gz"
+  sha256 "097ac0df2cf27b743a3341c88b9cdedd848019c807ddb116fd58c97b54250ade"
   license "MIT"
 
   depends_on arch: :arm64
